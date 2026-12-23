@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+/compliance/
+/private/
+/audit.json
+/decision.json
+/risk-register.json
+*.log
+*.har
+*.zip
