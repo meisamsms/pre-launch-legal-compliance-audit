@@ -108,7 +108,8 @@ class Regression(unittest.TestCase):
         self.expect(STOP)
         self.r["approvals"][0].update(state="GRANTED", evidence=["E-B10"])
         self.expect(WAIT, False)
-        evidence(self.r, "AP", "B10", "OWNER", "GRANTED")
+        receipt = evidence(self.r, "AP", "B10", "OWNER", "GRANTED")
+        receipt["grant"] = dict(id="A", kind="RELEASE", role="CEO", subject="Launch")
         self.r["approvals"][0].update(evidence=["AP"])
         self.expect(READY)
 

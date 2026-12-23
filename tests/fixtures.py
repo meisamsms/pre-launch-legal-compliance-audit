@@ -22,6 +22,7 @@ def check(r, key):
 def complete():
     r = load(ROOT / "assets/templates/audit.json")
     r["scope"] = "FULL"
+    r["previous_audit"] = "FIRST"
     r["target"].update(product="Test suite", build="RC7", environment="simulated",
                        configuration="v1", vendors="v1", policies="v1", markets=["Fixture"])
     r["context"] = target_id(r["target"])
@@ -55,6 +56,6 @@ def closed(r):
     original = next(e for e in r["evidence"] if e["id"] == "E-POS-01")
     original.update(result="FAIL", build="RC6", context="prior", date="2026-12-21")
     evidence(r, "RETRY", "POS-01", "RETEST")
-    evidence(r, "REVIEW", "POS-01", "REVIEW", actor="Finance reviewer")
+    evidence(r, "REVIEW", "POS-01", "REVIEW", actor="Finance reviewer")["reviews"] = ["RETRY"]
     check(r, "POS-01").update(evidence=["RETRY"])
     return f

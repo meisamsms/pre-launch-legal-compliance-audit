@@ -5,7 +5,7 @@ import html
 import re
 import sys
 
-from decision import assess
+from commands import assess_input, history_options
 from privacy import redact
 from record import load
 
@@ -71,10 +71,11 @@ def render(data, result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record")
+    history_options(parser)
     args = parser.parse_args()
     try:
         data = load(args.record)
-        result = assess(data)
+        result = assess_input(data, args)
         if not result["record_valid"]:
             print("Invalid record. Run validate-report.py privately first.", file=sys.stderr)
             return 2

@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Pre-launch audit record 2.0",
+  "title": "Pre-launch audit record 2.1",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "2.0"
+      "const": "2.1"
     },
     "as_of": {
       "$ref": "#/$defs/date"
@@ -83,6 +83,10 @@
       "items": {
         "$ref": "#/$defs/approval"
       }
+    },
+    "previous_audit": {
+      "type": "string",
+      "pattern": "^(FIRST|UNKNOWN|[a-f0-9]{64})$"
     }
   },
   "required": [
@@ -97,7 +101,8 @@
     "evidence",
     "rules",
     "findings",
-    "approvals"
+    "approvals",
+    "previous_audit"
   ],
   "$defs": {
     "text": {
@@ -251,6 +256,25 @@
             "EXCLUDED",
             "GRANTED"
           ]
+        },
+        "grant": {
+          "$ref": "#/$defs/grant"
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
         }
       },
       "required": [
@@ -348,6 +372,14 @@
           },
           "uniqueItems": true,
           "minItems": 1
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true,
+          "minItems": 1
         }
       },
       "required": [
@@ -377,7 +409,8 @@
           "type": "string",
           "enum": [
             "EDIT",
-            "RELEASE"
+            "RELEASE",
+            "RECLASSIFY"
           ]
         },
         "state": {
@@ -556,6 +589,9 @@
         },
         "rollback": {
           "$ref": "#/$defs/text"
+        },
+        "reclassification_reason": {
+          "$ref": "#/$defs/text"
         }
       },
       "required": [
@@ -580,6 +616,35 @@
         "residual",
         "change_author",
         "approval_ids"
+      ]
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "EDIT",
+            "RELEASE",
+            "RECLASSIFY"
+          ]
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "subject": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "role",
+        "subject"
       ]
     }
   }

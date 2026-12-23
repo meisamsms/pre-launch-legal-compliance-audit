@@ -73,6 +73,8 @@ def shape(value, spec=SCHEMA, path="$"):
     elif kind == "string":
         if len(value) < spec.get("minLength", 0) or not re.search(spec.get("pattern", ""), value):
             errors.append(path + ": invalid text or ID")
+        if spec.get("pattern", "").startswith("^") and not re.fullmatch(spec["pattern"], value):
+            errors.append(path + ": malformed identifier")
         if "enum" in spec and value not in spec["enum"]:
             errors.append(path + ": unknown option")
         if spec.get("format") == "date":

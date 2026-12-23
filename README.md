@@ -1,20 +1,26 @@
 # Pre-launch Legal Compliance Audit
 
-**Version 2.0.0** · [MIT](LICENSE) · English instructions · Local validation with Python 3.10+
+**Version 2.1.0** · [MIT](LICENSE) · English instructions · Local validation with Python 3.10+
 
 Use this agent skill to compare what a website or application promises with what a customer actually experiences before release. It supports websites, SaaS, APIs, mobile and desktop apps, restaurants, POS, bookings and electronic contracts. It can help an authorized team investigate, document and retest an issue. Release decisions remain with people.
 
 **Example.** A receipt shows two card captures for one offline order. A patch passes unit tests, but nobody has re-run the original checkout. The [example record](examples/pos.json) keeps the HIGH issue open and returns **NOT_READY**, even with other evidence missing.
+
+## What's new in 2.1
+
+The reviewer now reconciles failures even when a passing row omits them. Independent review records identify the actual retests. Approval receipts bind to an ID, purpose, role, subject and target. Source coverage is checked per market. A follow-up compares the prior record and flags unapproved risk reductions. The package validator also checks the workflow, tests and release inventory.
+
+**Migration required for 2.0 records.** Start with the [2.1 record guide](references/record.md). Preserve original evidence privately. For first-time clearance use FIRST and the explicit --first-review option. A follow-up needs the prior identifier and --previous pointing to the actual prior record. Missing history prevents unconditional clearance. Keep archived decisions under owner control.
 
 ## Install
 
 Install the **whole folder** named `pre-launch-legal-compliance-audit`. Version 2 uses relative references. Copying only SKILL.md loses the guides, templates and tools. A project that supports the .agents/skills convention can use this command from its root, after reviewing the source. Use an unused destination.
 
 ```sh
-git clone https://github.com/meisamsms/pre-launch-legal-compliance-audit.git .agents/skills/pre-launch-legal-compliance-audit
+git clone --branch release/v2.1.0 --single-branch https://github.com/meisamsms/pre-launch-legal-compliance-audit.git .agents/skills/pre-launch-legal-compliance-audit
 ```
 
-For archive installation, unpack it once and copy the contained folder under your host's skill directory. Check that the skill directory contains [SKILL.md](SKILL.md) directly. For another agent, use its supported skill location or give it the folder and ask it to follow SKILL.md. Discovery, browsing, file access and testing vary by host. No automatic scheduling or background monitoring is installed.
+This command selects the 2.1 branch. For archive installation, unpack it once, rename the contained folder to `pre-launch-legal-compliance-audit` if it has a branch suffix, and copy the folder under your host's skill directory. Check that the skill directory contains [SKILL.md](SKILL.md) directly. For another agent, use its supported skill location or give it the folder and ask it to follow SKILL.md. Discovery, browsing, file access and testing vary by host. No automatic scheduling or background monitoring is installed.
 
 ## Try it
 
@@ -37,9 +43,9 @@ Run these commands from the extracted directory. No Python package installation 
 ```sh
 python3 -B scripts/validate-skill.py
 python3 -B -m unittest discover -s tests -v
-python3 -B scripts/validate-report.py examples/pos.json
-python3 -B scripts/render-report.py examples/pos.json
-python3 -B scripts/release-gate.py examples/pos.json
+python3 -B scripts/validate-report.py examples/pos.json --first-review
+python3 -B scripts/render-report.py examples/pos.json --first-review
+python3 -B scripts/release-gate.py examples/pos.json --first-review
 ```
 
 The final example intentionally exits with **1**. The record is structurally valid and the synthetic product has a release blocker. Replace python3 with a suitable Python 3.10+ launcher on Windows. For audit work copy the [blank record](assets/templates/audit.json) to a private location outside the repository, then follow the [record guide](references/record.md). The example, fixtures and template are never real evidence.
@@ -59,6 +65,10 @@ The decision is relative to the record's review date and target. Repeat the revi
 - [Product routing](references/modules.json), [jurisdiction research](references/jurisdictions/research.md), [verification and approvals](references/quality.md), [JSON Schema](schemas/audit.schema.json) and [report format](assets/templates/report.md).
 - Local tools for private Markdown summaries, record validation, coverage, evidence metadata, reference metadata, change comparison, decision logic, target identity, package checks and heuristic JSON redaction.
 - [Behavioral prompts](evals/evals.json), [manual evaluation instructions](evals/README.md), automated tests and a repository workflow for the skill itself. No private audits should run in this public project.
+
+## Maintainer checks
+
+Run the validator and the full test suite from a clean checkout. The [release manifest](schemas/package-manifest.json) lists the distributed files, their SHA-256 digests with normalized line endings and the expected test method count. Review new files before adding their relative paths to the inventory. After inspecting intentional changes, run `python3 -B scripts/package_integrity.py --write` locally, then rerun the tests. CI only verifies the inventory. An inventory stored with the code detects missing or changed files but cannot authenticate authorship.
 
 ## Limits and privacy
 

@@ -3,14 +3,20 @@
 import json
 import re
 
-from decision import assess
-from record import CORE, MODULES, ROOT, load
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 NAME = "pre-launch-legal-compliance-audit"
 
 
 def validate():
-    issues = []
+    from package_integrity import validate as verify_package
+    issues = verify_package()
+    if issues:
+        return issues
+    from decision import assess
+    from record import CORE, MODULES, load
 
     def require(condition, message):
         if not condition:
@@ -80,7 +86,14 @@ def validate():
 
 
 if __name__ == "__main__":
-    problems = validate()
-    print(json.dumps({"valid": not problems, "errors": problems, "baseline": len(CORE),
-                      "specialist_modules": len(MODULES)}, indent=2))
+    try:
+        problems = validate()
+    except (ImportError, OSError, KeyError, AttributeError, TypeError, ValueError, SyntaxError,
+            RuntimeError, RecursionError):
+        problems = ["Invalid or incomplete package. Restore the complete release."]
+    output = {"valid": not problems, "errors": problems}
+    if not problems:
+        from record import CORE, MODULES
+        output.update(baseline=len(CORE), specialist_modules=len(MODULES))
+    print(json.dumps(output, indent=2))
     raise SystemExit(2 if problems else 0)

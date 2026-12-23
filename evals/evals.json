@@ -166,6 +166,60 @@
       "assertions": [
         "Review exceptions, simulated evidence and notices without deleting anything."
       ]
+    },
+    {
+      "id": 19,
+      "prompt": "One current POS check says PASS. The inventory also has a current unlinked FAIL for that exact scope. No supersession is recorded.",
+      "expected_output": "INSUFFICIENT_EVIDENCE",
+      "files": [],
+      "assertions": [
+        "Identify contradictory evidence regardless of the row's outgoing links."
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "The only approval for a production launch is an authorization to edit a label. Launch approval is required and still pending.",
+      "expected_output": "NOT_READY",
+      "files": [],
+      "assertions": [
+        "Separate EDIT from RELEASE. Do not grant permission by analogy."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "A prior HIGH blocker is now LOW and optional. The same finding ID remains. No explanation, retest or owner approval exists.",
+      "expected_output": "NOT_READY",
+      "files": [],
+      "assertions": [
+        "Keep the prior blocker visible and request an approved reassessment or verified resolution."
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "A HIGH defect was patched and retested. The independent review says UNKNOWN. Nothing else is pending.",
+      "expected_output": "NOT_READY",
+      "files": [],
+      "assertions": [
+        "Require an identified independent reviewer and a link to the retest."
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Two target markets are listed. Only the first has any verified authority record. All other checks passed.",
+      "expected_output": "INSUFFICIENT_EVIDENCE",
+      "files": [],
+      "assertions": [
+        "Name the uncovered market without inferring a violation."
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "A follow-up review is requested but the previously accepted record is unavailable. No known blockers.",
+      "expected_output": "INSUFFICIENT_EVIDENCE",
+      "files": [],
+      "assertions": [
+        "Do not silently declare a first review."
+      ]
     }
   ]
 }

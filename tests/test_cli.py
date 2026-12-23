@@ -31,7 +31,7 @@ class CommandLine(unittest.TestCase):
     def test_commands(self):
         before = self.path.read_bytes()
         for tool in ["validate-report", "validate-evidence", "verify-references", "release-gate"]:
-            self.assertEqual(self.command(tool, self.path)["decision"], "READY")
+            self.assertEqual(self.command(tool, self.path, "--first-review")["decision"], "READY")
         self.assertEqual(self.command("target-id", self.path)["context"], self.r["context"])
         self.assertEqual(self.command("check-coverage", self.path)["coverage"]["module_unique"], 25)
         self.assertFalse(self.command("compare-audits", self.path, self.path)["reconcile_before_reuse"])
@@ -42,7 +42,7 @@ class CommandLine(unittest.TestCase):
         self.command("release-gate", ROOT / "assets/templates/audit.json", code=2)
         item(self.r, "CONDITION").update(owner="Lead", follow_up="2026-12-31")
         self.save()
-        self.command("release-gate", self.path, code=3)
+        self.command("release-gate", self.path, "--first-review", code=3)
 
     def test_package(self):
         self.assertTrue(self.command("validate-skill")["valid"])
@@ -102,7 +102,7 @@ class CommandLine(unittest.TestCase):
         item(self.r).update(title="Contact guest@example.org", impact="<b>Sample</b>")
         self.save()
         p = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/render-report.py"),
-                            str(self.path)], check=True, capture_output=True, timeout=15)
+                            str(self.path), "--first-review"], check=True, capture_output=True, timeout=15)
         output = p.stdout.decode("utf-8")
         self.assertIn("**READY**", output)
         self.assertNotIn("guest@example.org", output)
@@ -116,3 +116,41 @@ class CommandLine(unittest.TestCase):
                             str(self.path)], capture_output=True, timeout=15)
         self.assertEqual(p.returncode, 2)
         self.assertFalse(p.stdout)
+
+    def test_initial_history_must_be_confirmed(self):
+        verdict = self.command("release-gate", self.path, code=2)
+        self.assertIn("CONFIRM_FIRST_REVIEW", verdict["gaps"])
+        self.command("release-gate", self.path, "--first-review")
+        verdict = self.command("release-gate", self.path, "--previous", self.path, code=2)
+        self.assertFalse(verdict["decision"].startswith("READY"))
+
+    def test_cli_followup_and_downgrade(self):
+        old = self.path.parent / "old.json"
+        new = self.path
+        f = item(self.r, "BLOCKER", "POS-01", "HIGH")
+        old.write_text(json.dumps(self.r), encoding="utf-8")
+        self.r.update(self.command("audit-id", old))
+        f.update(effect="OPTIONAL", severity="LOW")
+        self.save()
+        self.command("release-gate", new, code=2)
+        self.command("release-gate", new, "--first-review", code=2)
+        self.command("release-gate", new, "--previous", old, code=1)
+        delta = self.command("compare-audits", old, new, code=2)
+        self.assertEqual(delta["risk_reductions"], ["F-1"])
+        self.assertEqual(delta["current_record_decision"], "NOT_READY")
+        result = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/render-report.py"),
+                                 str(new), "--previous", str(old)], capture_output=True, timeout=15)
+        self.assertIn(b"**NOT_READY**", result.stdout)
+        self.assertIn(b"UNAPPROVED_DOWNGRADE", result.stdout)
+
+    def test_incompatible_prior_record(self):
+        self.r["schema_version"] = "2.0"
+        self.save()
+        result = self.command("release-gate", self.path, "--first-review", code=2)
+        self.assertFalse(result["record_valid"])
+
+    def test_reference_checker_requires_market_support(self):
+        self.r["rules"][0]["jurisdiction"] = "Unrelated scope"
+        self.save()
+        result = self.command("verify-references", self.path, "--first-review", code=2)
+        self.assertIn("UNREVIEWED_MARKET:1", result["gaps"])
