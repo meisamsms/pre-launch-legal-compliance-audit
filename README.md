@@ -36,4 +36,27 @@ Run these in a disposable workspace. Each scenario is fictional.
 
 ## Limits
 
-This is an engineering review aid. It cannot guarantee compliance, prevent lawsuits or replace qualified counsel. Verify legal interpretations and business commitments before release.
+This is an engineering review aid. It cannot guarantee compliance, prevent lawsuits or replace qualified counsel. Verify legal interpretations and business commitments before release.  
+
+
+## ⚠️ Legal Disclaimer
+
+This skill is provided for informational, educational,
+and software engineering purposes only.
+
+It does not constitute legal advice, establish an
+attorney-client relationship, or replace professional
+legal counsel.
+
+AI-generated assessments may contain errors, omissions,
+or outdated information.
+
+No guarantee is made regarding legal compliance,
+regulatory approval, accuracy, completeness, or
+protection against lawsuits, penalties, or damages.
+
+Users are responsible for independently verifying all
+findings and obtaining qualified legal advice before
+making legal, regulatory, or business decisions.
+
+Use this skill at your own risk.
