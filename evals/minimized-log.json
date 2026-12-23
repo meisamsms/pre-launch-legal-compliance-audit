@@ -1,0 +1,8 @@
+{
+  "details": "Synthetic contact guest@example.org. session_token=secret123",
+  "sessionToken": "raw-value",
+  "request": {
+    "Cookie": "private",
+    "notice": "simulated"
+  }
+}

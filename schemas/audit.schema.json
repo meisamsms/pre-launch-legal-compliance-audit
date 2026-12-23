@@ -1,0 +1,586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pre-launch audit record 2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "as_of": {
+      "$ref": "#/$defs/date"
+    },
+    "target": {
+      "$ref": "#/$defs/target"
+    },
+    "context": {
+      "$ref": "#/$defs/text"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "FULL",
+        "LIMITED"
+      ]
+    },
+    "attestations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scope_complete": {
+          "type": "boolean"
+        },
+        "research_complete": {
+          "type": "boolean"
+        },
+        "approvals_mapped": {
+          "type": "boolean"
+        },
+        "target_confirmed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scope_complete",
+        "research_complete",
+        "approvals_mapped",
+        "target_confirmed"
+      ]
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "uniqueItems": true
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/approval"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "as_of",
+    "target",
+    "context",
+    "scope",
+    "attestations",
+    "gaps",
+    "checks",
+    "evidence",
+    "rules",
+    "findings",
+    "approvals"
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.@-]{0,95}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "$ref": "#/$defs/text"
+        },
+        "build": {
+          "$ref": "#/$defs/text"
+        },
+        "environment": {
+          "$ref": "#/$defs/text"
+        },
+        "configuration": {
+          "$ref": "#/$defs/text"
+        },
+        "vendors": {
+          "$ref": "#/$defs/text"
+        },
+        "policies": {
+          "$ref": "#/$defs/text"
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "launch": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "product",
+        "build",
+        "environment",
+        "configuration",
+        "vendors",
+        "policies",
+        "markets",
+        "launch"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "PARTIAL",
+            "UNKNOWN",
+            "EXCLUDED"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "status",
+        "reason",
+        "evidence"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "OBSERVATION",
+            "TEST",
+            "RETEST",
+            "REVIEW",
+            "OWNER",
+            "RECORD"
+          ]
+        },
+        "build": {
+          "$ref": "#/$defs/text"
+        },
+        "context": {
+          "$ref": "#/$defs/text"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "actor": {
+          "$ref": "#/$defs/text"
+        },
+        "locator": {
+          "$ref": "#/$defs/text"
+        },
+        "observation": {
+          "$ref": "#/$defs/text"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "OBSERVED",
+            "EXCLUDED",
+            "GRANTED"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "build",
+        "context",
+        "date",
+        "actor",
+        "locator",
+        "observation",
+        "checks",
+        "result"
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "jurisdiction": {
+          "$ref": "#/$defs/text"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "LAW",
+            "GUIDANCE",
+            "CONTRACT",
+            "STANDARD",
+            "PRACTICE",
+            "PROPOSAL"
+          ]
+        },
+        "citation": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "$ref": "#/$defs/text"
+        },
+        "checked": {
+          "$ref": "#/$defs/date"
+        },
+        "effective": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applicability": {
+          "type": "string",
+          "enum": [
+            "APPLICABLE",
+            "POTENTIAL",
+            "EXCLUDED",
+            "UNKNOWN"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/text"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "jurisdiction",
+        "category",
+        "citation",
+        "url",
+        "revision",
+        "checked",
+        "effective",
+        "review_by",
+        "applicability",
+        "basis",
+        "verified",
+        "checks"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "EDIT",
+            "RELEASE"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "GRANTED",
+            "DENIED",
+            "UNKNOWN"
+          ]
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "subject": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "state",
+        "role",
+        "subject",
+        "evidence"
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW",
+            "INFO"
+          ]
+        },
+        "effect": {
+          "type": "string",
+          "enum": [
+            "BLOCKER",
+            "CONDITION",
+            "OPTIONAL"
+          ]
+        },
+        "remediation": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "FIXED_NOT_VERIFIED",
+            "VERIFIED_CLOSED"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "claim": {
+          "type": "string",
+          "enum": [
+            "OBSERVATION",
+            "POSSIBLE_CONFLICT",
+            "CONFIRMED_CONFLICT"
+          ]
+        },
+        "legal_review": {
+          "type": "string",
+          "enum": [
+            "REQUIRED",
+            "COMPLETE",
+            "NONE"
+          ]
+        },
+        "impact": {
+          "$ref": "#/$defs/text"
+        },
+        "fix": {
+          "$ref": "#/$defs/text"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "follow_up": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retest": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "likelihood": {
+          "$ref": "#/$defs/text"
+        },
+        "confidence": {
+          "$ref": "#/$defs/text"
+        },
+        "effort": {
+          "$ref": "#/$defs/text"
+        },
+        "residual": {
+          "$ref": "#/$defs/text"
+        },
+        "change_author": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change": {
+          "$ref": "#/$defs/text"
+        },
+        "approval_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "scenario": {
+          "$ref": "#/$defs/text"
+        },
+        "rollback": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "checks",
+        "severity",
+        "effect",
+        "remediation",
+        "evidence",
+        "rule_ids",
+        "claim",
+        "legal_review",
+        "impact",
+        "fix",
+        "owner",
+        "follow_up",
+        "retest",
+        "likelihood",
+        "confidence",
+        "effort",
+        "residual",
+        "change_author",
+        "approval_ids"
+      ]
+    }
+  }
+}

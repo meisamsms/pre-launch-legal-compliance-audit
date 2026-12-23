@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pre-launch Legal Compliance Audit"
+  short_description: "Review launch risks, obligations and supporting evidence"
+  default_prompt: "Use $pre-launch-legal-compliance-audit to review this release, identify material risks and give an evidence-based recommendation without editing the product."

@@ -1,0 +1,348 @@
+{
+  "schema_version": "2.0",
+  "as_of": "2026-12-23",
+  "target": {
+    "product": "UNSET",
+    "build": "UNSET",
+    "environment": "UNSET",
+    "configuration": "UNSET",
+    "vendors": "UNSET",
+    "policies": "UNSET",
+    "markets": [
+      "UNSET"
+    ],
+    "launch": "2026-12-23"
+  },
+  "context": "UNSET",
+  "scope": "LIMITED",
+  "attestations": {
+    "scope_complete": false,
+    "research_complete": false,
+    "approvals_mapped": false,
+    "target_confirmed": false
+  },
+  "gaps": [
+    "Replace the example dates, record the target and complete the review."
+  ],
+  "checks": [
+    {
+      "id": "B01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B02",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B03",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B04",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B05",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B06",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B07",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B08",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B09",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B10",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B11",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B12",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B13",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B14",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B15",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B16",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B17",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B18",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B19",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B20",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "PRIV-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "TRACK-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "A11Y-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "IP-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "OSS-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "CONS-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "UX-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "PAY-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "SUB-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "SIGN-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "TERM-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "AI-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "KIDS-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "MKT-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "RET-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "INC-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "VEND-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "XFER-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "WORK-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "TAX-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "APP-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "BIZ-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "REST-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "POS-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "CONTRACT-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    }
+  ],
+  "evidence": [],
+  "rules": [],
+  "findings": [],
+  "approvals": []
+}

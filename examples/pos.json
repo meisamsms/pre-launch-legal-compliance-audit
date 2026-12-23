@@ -1,0 +1,438 @@
+{
+  "schema_version": "2.0",
+  "as_of": "2026-12-23",
+  "target": {
+    "product": "Fictional POS",
+    "build": "RC8.3",
+    "environment": "sandbox",
+    "configuration": "split-tender-v1",
+    "vendors": "test-gateway-v1",
+    "policies": "test-terms-v1",
+    "markets": [
+      "UNKNOWN"
+    ],
+    "launch": "2026-12-28"
+  },
+  "context": "953fb7c73e010edb0e8d4f8de9f04ad6e4278df6ee9cd335461dd13ce56fc6b6",
+  "scope": "LIMITED",
+  "attestations": {
+    "scope_complete": false,
+    "research_complete": false,
+    "approvals_mapped": false,
+    "target_confirmed": true
+  },
+  "gaps": [
+    "The actual launch markets and legal sources are not confirmed.",
+    "A targeted POS review cannot clear other workflows."
+  ],
+  "checks": [
+    {
+      "id": "B01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B02",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B03",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B04",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B05",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B06",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B07",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B08",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B09",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B10",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B11",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B12",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B13",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B14",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B15",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B16",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B17",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B18",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B19",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "B20",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "PRIV-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "TRACK-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "A11Y-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "IP-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "OSS-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "CONS-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "UX-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "PAY-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "SUB-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "SIGN-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "TERM-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "AI-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "KIDS-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "MKT-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "RET-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "INC-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "VEND-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "XFER-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "WORK-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "TAX-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "APP-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "BIZ-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "REST-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    },
+    {
+      "id": "POS-01",
+      "scope": "Offline reconnect",
+      "status": "PARTIAL",
+      "reason": "Original failure observed on RC8.2. Only unit checks on RC8.3.",
+      "evidence": [
+        "E-026"
+      ]
+    },
+    {
+      "id": "CONTRACT-01",
+      "scope": "default",
+      "status": "UNKNOWN",
+      "reason": "Not yet assessed",
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-025",
+      "kind": "TEST",
+      "build": "RC8.2",
+      "context": "earlier-synthetic-snapshot",
+      "date": "2026-12-21",
+      "actor": "QA",
+      "locator": "fixture/checkout/replay-1",
+      "observation": "Two captures of 5,000 for one card tender.",
+      "checks": [
+        "POS-01"
+      ],
+      "result": "FAIL"
+    },
+    {
+      "id": "E-026",
+      "kind": "TEST",
+      "build": "RC8.3",
+      "context": "953fb7c73e010edb0e8d4f8de9f04ad6e4278df6ee9cd335461dd13ce56fc6b6",
+      "date": "2026-12-23",
+      "actor": "Developer A",
+      "locator": "fixture/unit/run-8",
+      "observation": "Unit assertions passed. Reconnect scenario has not been run.",
+      "checks": [
+        "POS-01"
+      ],
+      "result": "OBSERVED"
+    },
+    {
+      "id": "E-027",
+      "kind": "OWNER",
+      "build": "RC8.3",
+      "context": "953fb7c73e010edb0e8d4f8de9f04ad6e4278df6ee9cd335461dd13ce56fc6b6",
+      "date": "2026-12-22",
+      "actor": "Finance",
+      "locator": "fixture/approval/25",
+      "observation": "Only the sandbox correction was authorized.",
+      "checks": [
+        "POS-01"
+      ],
+      "result": "GRANTED"
+    }
+  ],
+  "rules": [],
+  "findings": [
+    {
+      "id": "F-025",
+      "title": "Duplicate card capture on reconnection",
+      "checks": [
+        "POS-01"
+      ],
+      "severity": "HIGH",
+      "effect": "BLOCKER",
+      "remediation": "FIXED_NOT_VERIFIED",
+      "evidence": [
+        "E-025"
+      ],
+      "rule_ids": [],
+      "claim": "OBSERVATION",
+      "legal_review": "NONE",
+      "impact": "A synthetic guest paid 5,000 minor units twice by card.",
+      "fix": "Reconcile the payment operation before retrying the same capture.",
+      "owner": "Payments lead",
+      "follow_up": "2026-12-24",
+      "retest": [],
+      "likelihood": "Observed in replay, frequency unknown",
+      "confidence": "Confirmed in the earlier sandbox build",
+      "effort": "Re-run the offline scenario and review the settlement log",
+      "residual": "Duplicate charging remains possible",
+      "change_author": "Developer A",
+      "change": "Retry fix present on RC8.3 with unit test evidence only.",
+      "approval_ids": [
+        "A-025"
+      ],
+      "scenario": "Offline split payment of 2,500 cash and 5,000 by card. Reconnection triggered a second card capture.",
+      "rollback": "Restore the prior isolated sandbox snapshot without changing historical transactions."
+    }
+  ],
+  "approvals": [
+    {
+      "id": "A-025",
+      "kind": "EDIT",
+      "state": "GRANTED",
+      "role": "Finance",
+      "subject": "Retry correction in the sandbox",
+      "evidence": [
+        "E-027"
+      ]
+    }
+  ]
+}

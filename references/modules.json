@@ -1,0 +1,177 @@
+[
+  {
+    "capability": 7,
+    "control": "PRIV-01",
+    "name": "Privacy and data protection",
+    "guide": "privacy",
+    "when": "Personal data or account flow"
+  },
+  {
+    "capability": 8,
+    "control": "TRACK-01",
+    "name": "Cookies and tracking",
+    "guide": "privacy",
+    "when": "Any local storage, SDK or analytics"
+  },
+  {
+    "capability": 9,
+    "control": "A11Y-01",
+    "name": "Accessibility",
+    "guide": "accessibility",
+    "when": "Human-facing interface, documents or communications"
+  },
+  {
+    "capability": 10,
+    "control": "IP-01",
+    "name": "Intellectual property",
+    "guide": "rights",
+    "when": "Media, content, names or templates"
+  },
+  {
+    "capability": 11,
+    "control": "OSS-01",
+    "name": "Open-source licenses",
+    "guide": "rights",
+    "when": "Dependencies or embedded software"
+  },
+  {
+    "capability": 12,
+    "control": "CONS-01",
+    "name": "Consumer protection",
+    "guide": "commerce",
+    "when": "Consumer offers or complaints"
+  },
+  {
+    "capability": 13,
+    "control": "UX-01",
+    "name": "Dark patterns",
+    "guide": "commerce",
+    "when": "Decisions, signup, consent or cancellation"
+  },
+  {
+    "capability": 14,
+    "control": "PAY-01",
+    "name": "Payments",
+    "guide": "commerce",
+    "when": "Any payment, refund or financial ledger"
+  },
+  {
+    "capability": 15,
+    "control": "SUB-01",
+    "name": "Subscriptions",
+    "guide": "commerce",
+    "when": "Recurring billing, trial or renewal"
+  },
+  {
+    "capability": 16,
+    "control": "SIGN-01",
+    "name": "Electronic signatures",
+    "guide": "contracts",
+    "when": "Electronic acceptance or signature"
+  },
+  {
+    "capability": 17,
+    "control": "TERM-01",
+    "name": "Contract integrity",
+    "guide": "contracts",
+    "when": "Terms or agreement lifecycle"
+  },
+  {
+    "capability": 18,
+    "control": "AI-01",
+    "name": "AI governance",
+    "guide": "special",
+    "when": "AI models, recommendations or automated decisions"
+  },
+  {
+    "capability": 19,
+    "control": "KIDS-01",
+    "name": "Children",
+    "guide": "special",
+    "when": "Products likely to involve minors or age indicators"
+  },
+  {
+    "capability": 20,
+    "control": "MKT-01",
+    "name": "Marketing",
+    "guide": "privacy",
+    "when": "Email, SMS, push or audience targeting"
+  },
+  {
+    "capability": 21,
+    "control": "RET-01",
+    "name": "Retention and erasure",
+    "guide": "privacy",
+    "when": "Persistent data, backups or logs"
+  },
+  {
+    "capability": 22,
+    "control": "INC-01",
+    "name": "Incident response",
+    "guide": "operations",
+    "when": "Production systems or retained sensitive information"
+  },
+  {
+    "capability": 23,
+    "control": "VEND-01",
+    "name": "Third parties",
+    "guide": "operations",
+    "when": "Provider, embedded component or external processing"
+  },
+  {
+    "capability": 24,
+    "control": "XFER-01",
+    "name": "International transfers",
+    "guide": "privacy",
+    "when": "Cross-border access, hosting or support"
+  },
+  {
+    "capability": 25,
+    "control": "WORK-01",
+    "name": "Employee data",
+    "guide": "special",
+    "when": "Staff records, monitoring, payroll or biometrics"
+  },
+  {
+    "capability": 26,
+    "control": "TAX-01",
+    "name": "Tax and fee disclosure",
+    "guide": "commerce",
+    "when": "Quotes, invoices, purchase or gratuities"
+  },
+  {
+    "capability": 27,
+    "control": "APP-01",
+    "name": "Mobile platform",
+    "guide": "operations",
+    "when": "Native, hybrid or distributed mobile app"
+  },
+  {
+    "capability": 28,
+    "control": "BIZ-01",
+    "name": "Business identity",
+    "guide": "rights",
+    "when": "Offers, contact details, operator or legal identity"
+  },
+  {
+    "capability": 29,
+    "control": "REST-01",
+    "name": "Restaurant and hospitality",
+    "guide": "restaurant",
+    "when": "Menu, reservations, private events or hospitality"
+  },
+  {
+    "capability": 30,
+    "control": "POS-01",
+    "name": "POS financial integrity",
+    "guide": "pos",
+    "when": "Point of sale, split tender or offline coordination"
+  },
+  {
+    "capability": 31,
+    "control": "CONTRACT-01",
+    "name": "Contract evidence",
+    "guide": "contracts",
+    "when": "Signed documents, amendments or disputes"
+  }
+]

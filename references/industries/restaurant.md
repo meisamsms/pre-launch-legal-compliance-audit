@@ -1,0 +1,8 @@
+# REST-01 · Restaurant and hospitality
+
+1. Compare advertised availability, time zone, table or private room, capacity, dining duration, deposit, cancellation cutoff, no-show terms and entitlement to a refund. Snapshot what the customer sees before confirming. Recheck the confirmation, staff view and receipt. Test exactly at the cutoff, one minute either side and a daylight-saving boundary where relevant.
+2. For a private event compare the minimum eligible food and beverage spend, discounts, venue fee, guest count, setup, included items, service charge, taxes, gratuity, deposits and balance. Check custom terms, multiple rooms and full buyout overrides. Confirm displayed currency, total and cancellation schedule agree with the signed copy. Route signed records through CONTRACT-01.
+3. Compare menu descriptions, dietary and allergen claims with approved operational facts, substitutions and handling of notes. Do not invent safety assurances. Check alcohol-related controls, gift card restrictions, promotional credits and loyalty expiry against applicable requirements.
+4. Check whether a customer can book, modify or cancel by an accessible path and reach support. For external widgets test the handoff and identify the responsible entity at each step. Review consent before marketing to guests.
+
+**Synthetic check.** An event has a 1,000 minimum, eligible purchases of 900 and a separate 100 room fee. The signed terms exclude the room fee from the minimum. Before other charges, the expected shortfall is 100. If the invoice shows zero, record the exact eligibility discrepancy. Do not change rates or assume the contract's tax treatment.
